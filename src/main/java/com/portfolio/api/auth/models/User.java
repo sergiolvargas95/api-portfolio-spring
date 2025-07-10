@@ -1,4 +1,4 @@
-package com.portfolio.api.models;
+package com.portfolio.api.auth.models;
 
 import jakarta.persistence.*;
 
