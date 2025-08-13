@@ -1,5 +1,6 @@
 package com.portfolio.api.admin.models;
 
+import com.portfolio.api.auth.models.User;
 import jakarta.persistence.*;
 
 @Entity
@@ -9,16 +10,13 @@ public class PersonalInfo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    @Column(name = "first_name", nullable = false, length = 50)
-    private String firstName;
+    @Column(name = "full_name", nullable = false, length = 120)
+    private String fullName;
 
-    @Column(name = "last_name", nullable = false, length = 50)
-    private String lastName;
+    @Column(name = "title", nullable = false, length = 100)
+    private String title;
 
-    @Column(name = "professional_title", nullable = false, length = 100)
-    private String professionalTitle;
-
-    @Column(name = "short_bio", length = 150)
+    @Column(name = "short_bio", length = 200)
     private String shortBio;
 
     @Column(name = "long_bio")
@@ -26,6 +24,10 @@ public class PersonalInfo {
 
     @Column(name = "profile_picture")
     private String profilePicture;
+
+    @OneToOne
+    @JoinColumn(name = "user_id", nullable = false, unique = true)
+    private User user;
 
     public int getId() {
         return id;
@@ -35,28 +37,20 @@ public class PersonalInfo {
         this.id = id;
     }
 
-    public String getFirstName() {
-        return firstName;
+    public String getFullName() {
+        return fullName;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
     }
 
-    public String getLastName() {
-        return lastName;
+    public String getTitle() {
+        return title;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public String getProfessionalTitle() {
-        return professionalTitle;
-    }
-
-    public void setProfessionalTitle(String professionalTitle) {
-        this.professionalTitle = professionalTitle;
+    public void setTitle(String title) {
+        this.title = title;
     }
 
     public String getShortBio() {
@@ -81,5 +75,13 @@ public class PersonalInfo {
 
     public void setProfilePicture(String profilePicture) {
         this.profilePicture = profilePicture;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

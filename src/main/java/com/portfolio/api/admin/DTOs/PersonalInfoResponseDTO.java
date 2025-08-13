@@ -1,45 +1,59 @@
 package com.portfolio.api.admin.DTOs;
 
-import java.io.Serializable;
+public class PersonalInfoResponseDTO {
+    private String fullName;
+    private String title;
+    private String shortBio;
+    private String longBio;
+    private String profilePicture;
 
-public class PersonalInfoResponseDTO implements Serializable {
-    final String firstName;
-    final String lastName;
-    final String professionalTitle;
-    final String shortBio;
-    final String longBio;
-    final String profilePicture;
+    public PersonalInfoResponseDTO() {}
 
-    public PersonalInfoResponseDTO(String firstName, String lastName, String professionalTitle, String shortBio, String longBio, String profilePicture) {
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.professionalTitle = professionalTitle;
+    public PersonalInfoResponseDTO(String fullName, String title, String shortBio, String longBio, String profilePicture) {
+        this.fullName = fullName;
+        this.title = title;
         this.shortBio = shortBio;
         this.longBio = longBio;
         this.profilePicture = profilePicture;
     }
 
-    public String getFirstName() {
-        return firstName;
+    public String getFullName() {
+        return fullName;
     }
 
-    public String getLastName() {
-        return lastName;
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
     }
 
-    public String getProfessionalTitle() {
-        return professionalTitle;
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
     }
 
     public String getShortBio() {
         return shortBio;
     }
 
+    public void setShortBio(String shortBio) {
+        this.shortBio = shortBio;
+    }
+
     public String getLongBio() {
         return longBio;
     }
 
+    public void setLongBio(String longBio) {
+        this.longBio = longBio;
+    }
+
     public String getProfilePicture() {
         return profilePicture;
+    }
+
+    public void setProfilePicture(String profilePicture) {
+        this.profilePicture = profilePicture;
     }
 }

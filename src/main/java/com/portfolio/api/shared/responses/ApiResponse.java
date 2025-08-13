@@ -15,6 +15,14 @@ public class ApiResponse<T> {
         this.data = data;
     }
 
+    // Convenient constructor that automatically sets error based on success
+    public ApiResponse(boolean success, String message, T data) {
+        this.success = success;
+        this.message = message;
+        this.error = !success; // If not successful, it's an error
+        this.data = data;
+    }
+
     public boolean isSuccess() {
         return success;
     }
@@ -45,5 +53,22 @@ public class ApiResponse<T> {
 
     public void setData(T data) {
         this.data = data;
+    }
+
+    // Static factory methods for convenience
+    public static <T> ApiResponse<T> success(String message, T data) {
+        return new ApiResponse<>(true, message, data);
+    }
+
+    public static <T> ApiResponse<T> success(T data) {
+        return new ApiResponse<>(true, "Operación exitosa", data);
+    }
+
+    public static <T> ApiResponse<T> error(String message, T data) {
+        return new ApiResponse<>(false, message, data);
+    }
+
+    public static <T> ApiResponse<T> error(String message) {
+        return new ApiResponse<>(false, message, null);
     }
 }
